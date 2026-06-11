@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Habit Tracker</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        .habit {
+            text-align: left;
+            margin: 15px 0;
+            font-size: 18px;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 10px;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Daily Habit Tracker</h1>
+        <p>Track your habits for today</p>
+
+        <div class="habit">
+            <input type="checkbox" class="habitCheck">
+            Drink 2L Water
+        </div>
+
+        <div class="habit">
+            <input type="checkbox" class="habitCheck">
+            Study for 2 Hours
+        </div>
+
+        <div class="habit">
+            <input type="checkbox" class="habitCheck">
+            Exercise
+        </div>
+
+        <div class="habit">
+            <input type="checkbox" class="habitCheck">
+            Read for 20 Minutes
+        </div>
+
+        <div class="habit">
+            <input type="checkbox" class="habitCheck">
+            Sleep Before 11 PM
+        </div>
+
+        <button onclick="checkProgress()">
+            Check Progress
+        </button>
+
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function checkProgress() {
+    let habits =
+        document.querySelectorAll('.habitCheck');
+
+    let completed = 0;
+
+    habits.forEach(habit => {
+        if (habit.checked) {
+            completed++;
+        }
+    });
+
+    let percentage = (completed / 5) * 100;
+
+    let message = "";
+
+    if (completed === 5) {
+        message = "🔥 Perfect day! Keep it up!";
+    }
+    else if (completed >= 3) {
+        message = "👏 Good progress today!";
+    }
+    else {
+        message = "💪 Small steps matter. Keep going!";
+    }
+
+    document.getElementById("result")
+    .innerHTML =
+    "You completed " + completed +
+    " out of 5 habits (" +
+    percentage + "%).<br>" +
+    message;
+}
+    </script>
+
+</body>
+</html>
